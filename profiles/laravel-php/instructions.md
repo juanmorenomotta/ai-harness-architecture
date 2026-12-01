@@ -1,0 +1,32 @@
+---
+applyTo: "<componente>/**/*.php"
+---
+
+# Perfil laravel-php — instrucciones de codificación
+
+Reglas de codificación para componentes Laravel 11 / PHP 8.2. Perfil del harness
+(ADR-023): se referencia desde el workspace, no se copia. `<componente>` es la carpeta
+del componente en el workspace (p. ej. `backend`).
+
+## Patrones
+
+- Seguir patrones Laravel 11 y Eloquent existentes en el componente.
+- Autenticación con Sanctum; no introducir otro mecanismo sin spec.
+- Mantener APIs y migraciones compatibles (contrato versionado, ADR-013).
+
+## Datos y migraciones
+
+- Agregar migraciones reversibles para todo cambio de esquema (`down()` implementado).
+- MySQL como base de datos; no introducir otro motor sin ADR.
+
+## Pruebas
+
+- Mantener pruebas Feature para contratos API y reglas de negocio (PHPUnit 10).
+- Ejecutar primero la prueba focalizada, luego la suite relacionada.
+- Comandos del componente: `php artisan test --testdox`, `php artisan migrate:status`.
+
+## Reglas transversales
+
+- No inventar requisitos fuera de la spec vigente (`.spec/<feature>/scope.md`).
+- Validar después de cada cambio sustantivo.
+- Usar SVG para QR operativo; no introducir Imagick sin aprobación.

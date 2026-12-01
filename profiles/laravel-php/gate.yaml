@@ -1,0 +1,19 @@
+# profiles/laravel-php/gate.yaml
+# ---------------------------------------------------------------------------
+# Gate del componente para el stack Laravel (ADR-023). Comandos de referencia
+# para la rama PHP del `init.sh` del componente (pendiente 5 del harness,
+# ADR-013/ADR-017). Los aplica un humano, no tooling — por ahora.
+# ---------------------------------------------------------------------------
+
+stack: laravel-php
+
+gate:
+  lint: "vendor/bin/pint --test"
+  format: "vendor/bin/pint --test"
+  typecheck: "vendor/bin/phpstan analyse --no-progress"
+  tests: "vendor/bin/phpunit"
+
+notes:
+  - "El phpunit GLOBAL de XAMPP esta roto (warning PEAR): usar siempre vendor/bin/phpunit"
+  - "El gate corre desde bash (Git Bash en Windows), no desde PowerShell"
+  - "php artisan test --testdox es la forma Laravel; vendor/bin/phpunit la forma directa"

@@ -81,3 +81,5 @@ origen: `cochera/.github/instructions/*.instructions.md` y `cochera/.github/copi
 ---
 
 Aprobado por: Juan Moreno — 2026-12-01 (gate G1)
+
+Aprobado por: Juan Moreno — 2026-12-01 (gate G2: design.md + tasks/)
