@@ -77,3 +77,7 @@ datos opt-in, no ley) y el patrón anti-duplicación de ADR-022.
 
 Conversación con el responsable el 2026-12-01 (decisiones D1–D4). Reglas de stack de
 origen: `cochera/.github/instructions/*.instructions.md` y `cochera/.github/copilot-instructions.md`.
+
+---
+
+Aprobado por: Juan Moreno — 2026-12-01 (gate G1)
