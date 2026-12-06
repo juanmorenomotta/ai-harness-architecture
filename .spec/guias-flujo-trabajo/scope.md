@@ -28,6 +28,7 @@ Esta feature produce **dos guías** en el harness (reutilizables por cualquier p
 | D5 | Cada guía abre con una sección **«¿En qué estoy trabajando?»**: tabla de decisión harness vs componente (carpeta abierta, rama creada, `.spec/` destino, permisos aplicables) |
 | D6 | Cada ejemplo de prompt declara explícitamente el **ámbito**: `componente backend` / `del harness` |
 | D7 | La guía de componentes incluye **«Errores comunes de ámbito»**: lanzar un agente sin indicar componente, abrir VS Code en la carpeta equivocada, escribir en el `.spec/` incorrecto |
+| D8 | **Las aprobaciones de gates (G1, G2, G3) las escribe el humano con su propia mano** en el artefacto correspondiente (`scope.md`, `design.md`, PR). Ningún agente escribe la línea `Aprobado por:` por él, ni siquiera por instrucción en el chat — un agente que redacta la aprobación es una evidencia fabricable (§7: un agente nunca aprueba su propio gate) |
 
 ## Alcance
 

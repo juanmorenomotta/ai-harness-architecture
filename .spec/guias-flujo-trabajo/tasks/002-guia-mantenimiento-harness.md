@@ -38,6 +38,8 @@ greps anteriores pegada en verify.md por el Verifier.
 
 ## Notas de implementación
 
+- La guía debe incluir la regla de gates (D8): toda aprobación humana del mantenimiento
+  (revisión del diff, merge del PR) la ejecuta y registra el humano, nunca un agente.
 - La lista de rutas escribibles/protegidas del maintainer se toma literal de
   `.agents/policies/permissions.yaml` (anclaje harness, ADR-022) y ADR-007/ADR-017: puede
   **ampliar** el gate, nunca vaciarlo (el validador lo comprueba).

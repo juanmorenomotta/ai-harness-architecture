@@ -40,6 +40,10 @@ anteriores pegada en verify.md por el Verifier.
 
 ## Notas de implementación
 
+- La guía debe mostrar **quién escribe la aprobación de cada gate** (D8): el humano, con
+  su propia mano, en el artefacto (`Aprobado por: <nombre> — <fecha> (gate GN)` en
+  `scope.md` para G1 y en `design.md` para G2; G3 es el merge del PR en la plataforma).
+  Nunca la escribe un agente por él.
 - La tabla de ámbito (sección 1) se deriva de `permissions.yaml` (rutas prefijadas por
   componente) y de ADR-022 (agentes solo en el harness): no inventar señales nuevas.
 - El ejemplo cross (sección 4) sigue el flujo acordado con el responsable: una

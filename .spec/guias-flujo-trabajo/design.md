@@ -9,6 +9,9 @@
 - No se crean roles ni se toca `AGENTS.md`, `.agents/`, `.harness/` ni scripts (no-objetivos).
 - Fuentes normativas ya en disco: `AGENTS.md`, skill `sdd-orchestrator`, ADR-007/012/013/016/017/020/021/022/023, `docs/pendientes.md` §7b, `permissions.yaml` (anclaje de rutas).
 - Formato documental del repo: encabezados con `#`, tablas para decisiones, diagramas Mermaid donde aporten (presente en ADRs y README).
+- **D8 (regla de gates)**: las aprobaciones G1/G2/G3 las escribe el humano con su propia
+  mano en el artefacto correspondiente (`scope.md`, `design.md`, PR) — nunca un agente
+  por él. Ambas guías deben mostrar la línea exacta y el lugar donde se escribe.
 
 ## Arquitectura del contenido
 
