@@ -94,3 +94,7 @@ son documentales y secuenciales dentro de la misma rama ya revisada en G1/G2.
 | 001 | Escribir la guía de flujo de componentes | ninguna | M | CA-1, CA-3, CA-4, CA-6 (parcial), CA-10, CA-11 |
 | 002 | Escribir la guía de mantenimiento del harness | ninguna | M | CA-2, CA-5, CA-6 (parcial), CA-10, CA-11 |
 | 003 | Enlazar las guías y verificar los criterios | 001, 002 | S | CA-6 (completo), CA-7, CA-8, CA-9 |
+
+--- 
+
+Aprobado por: Juan Moreno — 2026-12-06 (gate G2: design.md + tasks/)
