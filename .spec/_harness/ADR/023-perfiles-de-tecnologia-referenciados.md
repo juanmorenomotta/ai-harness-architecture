@@ -93,7 +93,7 @@ sería otra copia divergente. Referencias actualizadas: `README.md`,
 - `chat.instructionsFilesLocations` se referencia por **carpeta**, no por glob (riesgo R1
   del scope resuelto por diseño).
 - El placeholder `<componente>` en `applyTo` requiere que el humano lo resuelva al crear
-  el perfil o al documentar el componente; VS Code evalúa el patón tal cual desde la raíz
+  el perfil o al documentar el componente; VS Code evalúa el patrón tal cual desde la raíz
   del workspace.
 
 **Neutrales**
