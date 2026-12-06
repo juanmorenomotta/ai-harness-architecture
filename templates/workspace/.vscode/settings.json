@@ -7,6 +7,10 @@
 // Modelo: los agentes viven SOLO en ai-harness-architecture. Los componentes
 // (backend/, frontend/) no llevan agentes: son gobernados por los del harness.
 // El humano selecciona el agente en el chat e indica el componente en el prompt.
+//
+// Perfiles de tecnologia (ADR-023): las instructions por stack tambien se
+// REFERENCIAN desde el harness (profiles/<stack>/), no se copian a los
+// componentes. Ajusta las carpetas segun los perfiles que uses.
 {
   "chat.agentFilesLocations": {
     ".github/agents": true,
@@ -14,5 +18,9 @@
   },
   "chat.promptFilesLocations": {
     ".github/prompts": true
+  },
+  "chat.instructionsFilesLocations": {
+    "ai-harness-architecture/profiles/laravel-php": true,
+    "ai-harness-architecture/profiles/vue3-vite": true
   }
 }

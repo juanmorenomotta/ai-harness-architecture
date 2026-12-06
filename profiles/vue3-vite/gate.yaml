@@ -1,0 +1,19 @@
+# profiles/vue3-vite/gate.yaml
+# ---------------------------------------------------------------------------
+# Gate del componente para el stack Vue 3 + Vite (ADR-023). Comandos de
+# referencia para la rama JS del `init.sh` del componente. Los aplica un
+# humano, no tooling — por ahora.
+# ---------------------------------------------------------------------------
+
+stack: vue3-vite
+
+gate:
+  lint: "npm run lint"
+  format: "npm run format:check"
+  typecheck: "npx --no-install vue-tsc --noEmit"
+  tests: "npm test"
+
+notes:
+  - "Si el componente no tiene script lint/format:check en package.json, el gate los reporta SKIP (no PASS)"
+  - "vue-tsc requiere devDependency; si no existe, typecheck es SKIP hasta que una PR humana la agregue"
+  - "npm run build es la verificacion de build; el gate usa lint/typecheck/tests"

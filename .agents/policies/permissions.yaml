@@ -10,7 +10,7 @@
 #   - Roles SDD (init, tech-lead, developer, verifier): rutas relativas a la
 #     RAIZ DEL WORKSPACE, prefijadas por componente (backend/, frontend/,
 #     ai-harness-architecture/). Agregar un componente nuevo = agregar sus
-#     rutas aqui, por PR HUMANA (fragmentos por stack en templates/permissions/).
+#     rutas aqui, por PR HUMANA (fragmentos por stack en profiles/<stack>/permissions.yaml, ADR-023).
 #   - harness-maintainer: rutas relativas a la RAIZ DEL HARNESS, sin prefijo
 #     (mantiene el molde, no los componentes; el validador las exige exactas).
 # ---------------------------------------------------------------------------

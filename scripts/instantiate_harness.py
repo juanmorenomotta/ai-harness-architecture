@@ -463,8 +463,9 @@ def instantiate(name: str, target: Path) -> int:
     print(
         "Siguiente paso: PR humana agregando las rutas del componente a "
         ".agents/policies/permissions.yaml del harness (fragmentos por stack en "
-        "templates/permissions/). Despues, desde la raiz del workspace, lanzar sdd-init "
-        "en conversación nueva indicando el componente (ADR-016, ADR-022)."
+        "profiles/<stack>/permissions.yaml, ADR-023). Despues, desde la raiz del "
+        "workspace, lanzar sdd-init en conversación nueva indicando el componente "
+        "(ADR-016, ADR-022)."
     )
     return 0
 
