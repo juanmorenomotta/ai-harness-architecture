@@ -106,13 +106,18 @@ controles (R7 N/A).
    (pendiente 16 de `docs/pendientes.md`). **Cuándo se atiende**: en un PR de harness propio,
    no bloqueante.
 
-## 7. Observación sobre el alcance del pull request (no bloqueante)
+## 7. Estado de la rama respecto a main (no bloqueante)
 
-Las ramas `main` y `spec/perfiles-tecnologia` están sincronizadas entre sí (`git pull` del
-merge de `guias-flujo-trabajo` fue absorbido en `12f502c`), por lo que el diff contra `main`
-muestra solo los 20 archivos de esta feature. Al abrir el PR, verificar que **no** aparezcan
-archivos de `guias-flujo-trabajo` (ya mergeados): si aparecen, el PR tiene la base
-desactualizada y debe rebasarse antes de mergear.
+Al verificar, la rama estaba **9 commits adelante y 13 atrás** de `main` (base `c25cd6a`):
+no incluía los PRs #2 y #3 ya mergeados. Simulación de merge con
+`git merge-tree --write-tree`: **sin conflictos** — los dos archivos compartidos
+(`README.md` y `.agents/policies/permissions.yaml`) cambiaron en regiones distintas, y el
+árbol fusionado conserva ambos lados (las tres secciones del README y las dos
+modificaciones de `permissions.yaml`).
+
+Acción aplicada: la rama se actualizó con `main` antes del PR, de modo que el diff final
+contiene solo los 21 archivos de esta feature y el validador se ejecuta sobre el estado
+definitivo.
 
 ## 8. Veredicto
 
