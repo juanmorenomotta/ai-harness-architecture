@@ -77,6 +77,9 @@ roles:
       - "frontend/src/**"
       - "frontend/public/**"
       - "frontend/tests/**"
+      # --- Documentacion del harness (features SDD del propio harness, p. ej. guias) ---
+      - "ai-harness-architecture/docs/**"
+      - "ai-harness-architecture/README.md"
     # Rutas que NUNCA puede escribir, aunque estén bajo writable_paths.
     protected_paths:
       - "**/AGENTS.md"
