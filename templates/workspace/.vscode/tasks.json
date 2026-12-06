@@ -9,7 +9,7 @@
 //     backend/ y frontend/ (layout del ADR-020).
 //   - Tras instanciar un componente, queda un PENDIENTE humano: agregar sus rutas
 //     a .agents/policies/permissions.yaml del harness, por PR (ADR-022). Los
-//     fragmentos de referencia por stack estan en templates/permissions/.
+//     fragmentos de referencia por stack estan en profiles/<stack>/ (ADR-023).
 {
   "version": "2.0.0",
   "tasks": [
@@ -39,17 +39,17 @@
     },
     {
       "label": "Harness: instanciar backend (laravel)",
-      "detail": "Instancia el harness en backend/. Despues: PR humana agregando las rutas backend/** a permissions.yaml (fragmento: templates/permissions/laravel.yaml)",
+      "detail": "Instancia el harness en backend/. Despues: PR humana agregando las rutas backend/** a permissions.yaml (perfil: profiles/laravel-php)",
       "type": "shell",
-      "command": "python ai-harness-architecture/scripts/instantiate_harness.py --name cochera-backend --target ${workspaceFolder}/backend; if ($LASTEXITCODE -eq 0) { Write-Output 'PENDIENTE (PR humana): agregar rutas backend/** a .agents/policies/permissions.yaml del harness (fragmento: templates/permissions/laravel.yaml)' }",
+      "command": "python ai-harness-architecture/scripts/instantiate_harness.py --name cochera-backend --target ${workspaceFolder}/backend; if ($LASTEXITCODE -eq 0) { Write-Output 'PENDIENTE (PR humana): agregar rutas backend/** a .agents/policies/permissions.yaml del harness (perfil: profiles/laravel-php/permissions.yaml)' }",
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
       "label": "Harness: instanciar frontend (vue)",
-      "detail": "Instancia el harness en frontend/. Despues: PR humana agregando las rutas frontend/** a permissions.yaml (fragmento: templates/permissions/vue.yaml)",
+      "detail": "Instancia el harness en frontend/. Despues: PR humana agregando las rutas frontend/** a permissions.yaml (perfil: profiles/vue3-vite)",
       "type": "shell",
-      "command": "python ai-harness-architecture/scripts/instantiate_harness.py --name cochera-frontend --target ${workspaceFolder}/frontend; if ($LASTEXITCODE -eq 0) { Write-Output 'PENDIENTE (PR humana): agregar rutas frontend/** a .agents/policies/permissions.yaml del harness (fragmento: templates/permissions/vue.yaml)' }",
+      "command": "python ai-harness-architecture/scripts/instantiate_harness.py --name cochera-frontend --target ${workspaceFolder}/frontend; if ($LASTEXITCODE -eq 0) { Write-Output 'PENDIENTE (PR humana): agregar rutas frontend/** a .agents/policies/permissions.yaml del harness (perfil: profiles/vue3-vite/permissions.yaml)' }",
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },

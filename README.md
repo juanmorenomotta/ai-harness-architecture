@@ -255,8 +255,46 @@ llaman `backend`/`frontend`.
 1. Ejecuta **Harness: instanciar componente (genérico)** (o el del stack, si existe).
 2. **PR humana en este repo**: agrega las rutas del componente a
    `.agents/policies/permissions.yaml`. Los fragmentos de referencia por stack están en
-   [`templates/permissions/`](./templates/permissions/).
+   [`profiles/<stack>/permissions.yaml`](./profiles/) (ADR-023).
 3. Lanza `sdd-init` en conversación **nueva** (ADR-016), indicando el componente en el prompt.
+
+---
+
+## Perfiles de tecnología
+
+El harness es agnóstico de tecnología: la ley, los roles y la configuración de modelos no
+mencionan stacks. Las reglas específicas de cada tecnología viven en **perfiles**, como
+datos opt-in que el proyecto referencia sin copiar (ADR-023):
+
+```
+profiles/
+└── <stack>/                  # p. ej. laravel-php, vue3-vite
+    ├── instructions.md       # reglas de codificación del stack (frontmatter applyTo)
+    ├── permissions.yaml      # fragmento de rutas por rol para permissions.yaml
+    └── gate.yaml             # comandos del gate del componente (lint/format/typecheck/tests)
+```
+
+Perfiles incluidos: [`laravel-php`](./profiles/laravel-php/) y
+[`vue3-vite`](./profiles/vue3-vite/).
+
+### Aplicar un perfil (manual, dos pasos)
+
+1. **Instructions en el chat**: la plantilla `.vscode/settings.json` del workspace ya
+   referencia los perfiles vía `chat.instructionsFilesLocations`. El `applyTo` de cada
+   `instructions.md` usa el placeholder `<componente>/…` (relativo al workspace).
+2. **Permisos**: PR humana agregando las rutas de `profiles/<stack>/permissions.yaml` a
+   `.agents/policies/permissions.yaml`.
+
+### Crear un perfil nuevo (ejemplo: fastapi-python)
+
+1. Crea `profiles/fastapi-python/` con los tres artefactos:
+   - `instructions.md` con frontmatter `applyTo: "<componente>/**/*.py"` y las reglas del
+     stack (FastAPI, Pydantic, pytest…).
+   - `permissions.yaml` con las rutas del árbol (`app/**`, `tests/**`, `alembic/**`…).
+   - `gate.yaml` con los comandos (`ruff check`, `ruff format --check`, `mypy`, `pytest`).
+2. Añade la carpeta del perfil a `chat.instructionsFilesLocations` en
+   `templates/workspace/.vscode/settings.json`.
+3. Todo por PR humana: los perfiles son parte del harness (R4).
 
 ---
 
