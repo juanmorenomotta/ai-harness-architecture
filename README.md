@@ -214,6 +214,22 @@ Informe completo: [`.spec/_harness/diagnostic.md`](./.spec/_harness/diagnostic.m
 
 ---
 
+## Guías operativas de flujo de trabajo
+
+Antes de lanzar agentes, lee la guía que corresponde a tu trabajo:
+
+- **[docs/flujo-componentes.md](./docs/flujo-componentes.md)** — desarrollar o mantener
+  componentes (backend, frontend, futuros): ciclo SDD con gates, bugfixes, features
+  cross-componente, re-instanciación, componentes nuevos y manejo de fallos.
+- **[docs/flujo-mantenimiento-harness.md](./docs/flujo-mantenimiento-harness.md)** —
+  cambiar el propio harness: los dos modos (feature SDD del harness vs. mantenimiento
+  directo con `harness-maintainer`), sus límites y la propagación a componentes.
+
+Ambas abren con la tabla «¿En qué estoy trabajando?» para que el ámbito (harness vs.
+componente) nunca sea ambiguo.
+
+---
+
 ## Workspace de desarrollo (layout, comandos y agentes)
 
 El harness gobierna componentes que viven **junto a él** en una carpeta de workspace sin

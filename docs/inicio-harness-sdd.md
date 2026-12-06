@@ -6,9 +6,14 @@
 > **Lista concreta de pendientes**: [`docs/pendientes.md`](./pendientes.md) — ayuda memoria de traspaso
 > con los pendientes y las decisiones abiertas.
 >
-> **Última actualización**: 2026-10-04 · **Estado global**: **20 ADR** · harness coherente (**136 checks**)
-> · gate en PASS · remoto GitHub creado y sincronizado · **1 componente instanciado**
-> (`a:\proyectos\auth-service`), **0 features implementadas**.
+> **Guías operativas**: [`docs/flujo-componentes.md`](./flujo-componentes.md) (desarrollar
+> componentes con los agentes del harness) y
+> [`docs/flujo-mantenimiento-harness.md`](./flujo-mantenimiento-harness.md) (cambiar el
+> harness: feature SDD vs. `harness-maintainer`).
+>
+> **Última actualización**: 2026-12-06 · **Estado global**: **23 ADR** · harness coherente
+> (**136 checks**) · remoto GitHub sincronizado · features SDD del harness en curso
+> (`perfiles-tecnologia`, `guias-flujo-trabajo`).
 >
 > **Modelo vigente (ADR-012)**: **un solo nivel de instanciación — el repositorio.** Cada repo
 > instanciado es autosuficiente: ley + método + gate + `.spec/` + versión del harness. El contrato es
