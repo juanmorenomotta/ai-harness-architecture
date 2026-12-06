@@ -25,6 +25,9 @@ Esta feature produce **dos guías** en el harness (reutilizables por cualquier p
 | D1 | Las guías viven **en el harness** (`docs/`), no en el proyecto — son reutilizables |
 | D2 | Se producen como **feature SDD completa** (dogfooding de la regla §7b) |
 | D3 | Casos a documentar además del flujo principal: **feature cross-componente** (ejemplo QR público backend+frontend con contrato), **re-instanciación** de un componente tras subir la versión del harness, **agregar un componente nuevo** al workspace (ej. futuro FastAPI), y **qué hacer cuando un gate falla o un agente devuelve BLOQUEO** |
+| D5 | Cada guía abre con una sección **«¿En qué estoy trabajando?»**: tabla de decisión harness vs componente (carpeta abierta, rama creada, `.spec/` destino, permisos aplicables) |
+| D6 | Cada ejemplo de prompt declara explícitamente el **ámbito**: `componente backend` / `del harness` |
+| D7 | La guía de componentes incluye **«Errores comunes de ámbito»**: lanzar un agente sin indicar componente, abrir VS Code en la carpeta equivocada, escribir en el `.spec/` incorrecto |
 
 ## Alcance
 
@@ -60,7 +63,12 @@ Esta feature produce **dos guías** en el harness (reutilizables por cualquier p
 
 ### Ambas guías
 
-- Ejemplos con prompts literales copiables y salidas esperadas.
+- **Sección de apertura «¿En qué estoy trabajando?»**: tabla de decisión para que el
+  humano sepa, antes de lanzar un agente, si su trabajo es sobre el harness o sobre un
+  componente — con las señales verificables (carpeta abierta en VS Code, rama creada,
+  `.spec/` de destino según `permissions.yaml`, prefijo del prompt).
+- Ejemplos con prompts literales copiables **que declaran el ámbito** (`componente
+  backend`, `del harness`) y salidas esperadas.
 - Referencias a los ADR que justifican cada paso (012, 013, 016, 020, 021, 022, 023, 007,
   017).
 - Actualización de `docs/inicio-harness-sdd.md` o README con enlaces a las dos guías.
@@ -88,6 +96,8 @@ Esta feature produce **dos guías** en el harness (reutilizables por cualquier p
 | CA-7 | README.md o `docs/inicio-harness-sdd.md` enlazan las dos guías nuevas | grep del nombre de archivo en esos documentos |
 | CA-8 | `python scripts/validate_harness.py` → COHERENTE (exit 0) | Ejecución real |
 | CA-9 | Trabajo en rama `spec/guias-flujo-trabajo` + push; merge humano (regla §7b) | Historia git |
+| CA-10 | Cada guía abre con la sección «¿En qué estoy trabajando?» con la tabla harness vs componente (D5) | grep del encabezado en ambas guías |
+| CA-11 | Todo prompt de ejemplo declara el ámbito explícitamente (D6) | Inspección: ningún prompt de ejemplo carece de ámbito |
 
 ## Riesgos
 
@@ -100,6 +110,11 @@ Esta feature produce **dos guías** en el harness (reutilizables por cualquier p
 
 ## Fuente
 
-Conversación con el responsable el 2026-12-05 (decisiones D1–D3). Fuentes normativas:
+Conversación con el responsable el 2026-12-05 (decisiones D1–D3; D5–D7 añadidas tras su
+observación sobre la ambigüedad de ámbito harness/componente). Fuentes normativas:
 `AGENTS.md` (§5, §6, §7), skill `sdd-orchestrator`, ADR-007, ADR-012, ADR-013, ADR-016,
 ADR-017, ADR-020, ADR-021, ADR-022, ADR-023, y §7b de `docs/pendientes.md`.
+
+---
+
+Aprobado por: Juan Moreno — 2026-12-05 (gate G1, con D5–D7 incorporadas)
