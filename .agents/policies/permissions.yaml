@@ -141,6 +141,8 @@ roles:
       - "profiles/**"
       - "templates/**"
       - ".github/prompts/**"
+      # Salida de scripts/sync-adapters.sh: el generador escribe aqui por diseno.
+      - ".github/agents/**"
     # Escritura limitada por `writable_paths`; `protected_paths` es la lista que NUNCA toca.
     protected_paths:
       - "AGENTS.md"

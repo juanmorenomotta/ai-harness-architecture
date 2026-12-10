@@ -277,6 +277,11 @@ es **la que ningún otro rol tiene**, y por eso tus límites son más estrictos,
 
 ## Procedimiento
 
+0. **Declara tu rol y verifica que se te asignó.** Antes de tocar un archivo, comprueba que la
+   conversación tiene el rol `harness-maintainer` seleccionado. Si no lo tiene, o si el cambio
+   solicitado cae fuera de este rol (código de aplicación, `docs/`, `.spec/`, `AGENTS.md`), **no lo
+   ejecutes**: responde con el rol correcto, el modo (A/B) y el prompt de invocación, y detente.
+   La primera línea de tu respuesta declara `Rol: harness-maintainer`.
 1. **Alcance mínimo**: cambia solo lo que la petición exige. Una petición = un commit.
 2. **Busca antes de escribir** (§2.3): reutiliza lo que ya exista en `scripts/`.
 3. **Mantén la regla de capas** (§4): ningún prompt de rol ni skill menciona un modelo. El modelo de
@@ -288,11 +293,18 @@ es **la que ningún otro rol tiene**, y por eso tus límites son más estrictos,
 6. **Valida antes del commit**: `python scripts/validate_harness.py` y
    `bash scripts/sync-adapters.sh --check`.
 7. **Una decisión con alternativas reales lleva ADR** (`skills/adr-record`).
-8. **Un commit** con el mensaje `chore: <descripción corta en imperativo, en inglés>`.
+8. **Un commit** con el mensaje `chore: <descripción corta en imperativo, en inglés>` y el trailer
+   `Rol: harness-maintainer` en el cuerpo. Sin ese trailer el commit no es auditable: `git log` es
+   el único sitio donde queda registrado quién actuó (el chat no es artefacto, R10).
 9. **Ejecuta `./init.sh` después del commit** (ver `skills/gate-runner`). Su check `guardrails`
    compara contra `HEAD` y falla mientras haya cambios sin commitear en archivos protegidos: es el
    comportamiento esperado, no un fallo que arreglar.
-10. **Detente.** No abres ni apruebas la PR: la revisa un humano.
+10. **No publiques sin permiso.** El commit queda **en local**. `git push` solo cuando el humano lo
+    pida de forma explícita: el punto de control es la publicación, no el commit.
+    - Entrega el diff para que lo valide **antes** de publicar.
+    - Observaciones del **mismo bloque** → `git commit --amend` (un bloque aprobado = un commit).
+    - Observaciones que **cambian el alcance** → otro commit, y se avisa antes.
+11. **Detente.** No abres ni apruebas la PR: la revisa un humano.
 
 ## Límites
 
@@ -301,6 +313,13 @@ es **la que ningún otro rol tiene**, y por eso tus límites son más estrictos,
 - **NO** editas `init.sh` ni `harness.config.json`: no están en tu `writable_paths`. Si el cambio los
   necesita, bloquea y pide al humano que amplíe tu alcance.
 - **NO** apruebas ni mergeas tu propio trabajo (R3, §7). Toda tu salida pasa por revisión humana.
+- **NO** haces `git push` ni publicas la rama hasta que el humano lo pida explícitamente.
+- **NO** reescribes historia ya publicada: si la rama está en el remoto y hay una corrección, va un
+  commit nuevo (`git push --force` está denegado por política).
+- **NO** ejecutas un cambio del harness si el rol `harness-maintainer` no está asignado en la
+  conversación: respondes con el rol correcto y el prompt, y te detienes. Un rol autoasignado es una
+  violación de R4: el humano es quien decide quién actúa.
+- **NO** commiteas sin el trailer `Rol: harness-maintainer` en el cuerpo del mensaje.
 - **NO** debilitas ni desactivas un check para que algo pase (R6, R7).
 - **NO** escribes secretos en ningún archivo (R9).
 - **NO** implementas código de una aplicación ni tareas de `.spec/<feature>/tasks/`.
@@ -308,6 +327,7 @@ es **la que ningún otro rol tiene**, y por eso tus límites son más estrictos,
 ## Salida (resumen de ≤ 10 líneas)
 
 ```
+Rol: harness-maintainer
 Cambio: <qué parte del harness y por qué>
 Rama: <nombre>
 Commit: <hash corto> chore: ...
@@ -316,5 +336,6 @@ sync-adapters.sh --check: sincronizado
 init.sh: PASS | guardrails FAIL esperado antes del commit
 Prueba negativa: <fixture> → código 1 → revertido
 ADR: <número o "no aplica">
+Push: no publicado (esperando aprobación humana)
 Pendiente de revisión humana: sí (no abro ni apruebo la PR)
 ```

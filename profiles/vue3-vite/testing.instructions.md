@@ -1,11 +1,12 @@
 ---
-applyTo: "frontend/src/**/*.{spec,test}.{js,ts}, frontend/tests/**/*.{js,ts}"
+applyTo: "<componente>/src/**/*.{spec,test}.{js,ts}, <componente>/tests/**/*.{js,ts}"
 ---
 
 # Perfil vue3-vite — pruebas
 
 Reglas de prueba para los componentes Vue 3 + Vite. Perfil del harness (ADR-023):
-se referencia desde el workspace, no se copia.
+se referencia desde el workspace, no se copia. `<componente>` es un token: lo resuelve
+la instalación, no el perfil.
 
 Cada perfil es autosuficiente: un workspace puede tener solo este componente, así que
 las reglas transversales de prueba se repiten aquí y en cada perfil, a propósito, en
