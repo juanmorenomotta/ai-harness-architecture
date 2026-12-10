@@ -7,6 +7,10 @@ applyTo: "frontend/src/**/*.{spec,test}.{js,ts}, frontend/tests/**/*.{js,ts}"
 Reglas de prueba para los componentes Vue 3 + Vite. Perfil del harness (ADR-023):
 se referencia desde el workspace, no se copia.
 
+Cada perfil es autosuficiente: un workspace puede tener solo este componente, así que
+las reglas transversales de prueba se repiten aquí y en cada perfil, a propósito, en
+lugar de depender de que exista otro.
+
 ## Patrones
 
 - Probar contratos observables y casos negativos, no detalles de implementación.
