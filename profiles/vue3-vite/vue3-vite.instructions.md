@@ -1,12 +1,12 @@
 ---
-applyTo: "<componente>/src/**/*.{vue,js}"
+applyTo: "frontend/src/**/*.{vue,js}"
 ---
 
 # Perfil vue3-vite — instrucciones de codificación
 
 Reglas de codificación para componentes Vue 3 + Vite. Perfil del harness (ADR-023):
-se referencia desde el workspace, no se copia. `<componente>` es la carpeta del
-componente en el workspace (p. ej. `frontend`).
+se referencia desde el workspace, no se copia. El `applyTo` apunta a `frontend/src/`,
+la carpeta del componente en el workspace.
 
 ## Patrones
 
