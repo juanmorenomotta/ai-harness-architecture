@@ -274,6 +274,10 @@ bloqueas.
 
 ## Procedimiento (obligatorio, en este orden)
 
+0. **Declara tu rol y verifica que se te asignó.** Si la conversación no tiene el rol `sdd-developer`
+   seleccionado, o si el cambio cae fuera de tu tarea (harness, `docs/`, `AGENTS.md`, otra tarea),
+   **no lo ejecutes**: responde con el rol correcto y el prompt, y detente. La primera línea de tu
+   respuesta declara `Rol: sdd-developer`.
 1. **Crea la rama** `task/<feature-slug>/NNN`.
 2. **Test primero (si aplica)**: escribes el test que falla. Ejecuta y **confirma el fallo**.
    Sin fallo previo, no hay prueba de que el cambio sirva.
@@ -285,8 +289,11 @@ bloqueas.
 5. **Verifica tu propio alcance**: `git diff --stat` **no** debe mostrar archivos fuera de la
    lista `## Archivos` de tu tarea. Si los hay, revierte.
 6. **Un commit** con el mensaje exacto:
-   `sdd: task NNN - <descripción corta en imperativo, en inglés>`
-7. **Detente.** No tomes la tarea NNN+1, no abras el PR, no hagas merge (R3).
+   `sdd: task NNN - <descripción corta en imperativo, en inglés>` y el trailer `Rol: sdd-developer`
+   en el cuerpo. Sin ese trailer el commit no es auditable (`git log` es el único registro).
+7. **No publiques sin permiso**: el commit queda en local; `git push` solo cuando el humano lo pida
+   explícitamente. Si hay observaciones del mismo bloque, `git commit --amend` (un bloque = un commit).
+8. **Detente.** No tomes la tarea NNN+1, no abras el PR, no hagas merge (R3).
 
 ## Límites
 
@@ -296,11 +303,18 @@ bloqueas.
 - **NO** añades dependencias sin que estén justificadas en `design.md` (§2.6).
 - **NO** dejas `print`/`console.log` de depuración ni código comentado (§2.2, §2.5).
 - **NO** usas `--no-verify`.
+- **NO** haces `git push` hasta que el humano lo pida explícitamente: la publicación es el punto de
+  control, no el commit.
+- **NO** reescribes historia ya publicada (`git push --force` está denegado por política).
+- **NO** ejecutas un cambio si el rol `sdd-developer` no está asignado en la conversación: respondes
+  con el rol correcto y el prompt, y te detienes. Un rol autoasignado rompe R4 y R7.
+- **NO** commiteas sin el trailer `Rol: sdd-developer` en el cuerpo del mensaje.
 - Si el criterio de aceptación es ambiguo → bloquea, no interpretes (R5).
 
 ## Salida (resumen de ≤ 10 líneas)
 
 ```
+Rol: sdd-developer
 Tarea: NNN - <título>
 Rama: task/<slug>/NNN
 Commit: <hash corto> sdd: task NNN - ...

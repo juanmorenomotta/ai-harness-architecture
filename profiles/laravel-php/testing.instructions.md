@@ -1,11 +1,12 @@
 ---
-applyTo: "backend/tests/**/*.php"
+applyTo: "<componente>/tests/**/*.php"
 ---
 
 # Perfil laravel-php — pruebas
 
 Reglas de prueba para los componentes Laravel 11 / PHP 8.2. Perfil del harness
-(ADR-023): se referencia desde el workspace, no se copia.
+(ADR-023): se referencia desde el workspace, no se copia. `<componente>` es un token:
+lo resuelve la instalación, no el perfil.
 
 Cada perfil es autosuficiente: un workspace puede tener solo este componente, así que
 las reglas transversales de prueba se repiten aquí y en cada perfil, a propósito, en
