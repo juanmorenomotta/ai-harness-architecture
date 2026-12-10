@@ -136,6 +136,11 @@ roles:
       - ".agents/**"
       - "init.sh"
       - "harness.config.json"
+      # Molde referenciado, no copiado a los componentes (ADR-023):
+      # perfiles por stack, cantera del workspace y prompts del harness.
+      - "profiles/**"
+      - "templates/**"
+      - ".github/prompts/**"
     # Escritura limitada por `writable_paths`; `protected_paths` es la lista que NUNCA toca.
     protected_paths:
       - "AGENTS.md"
