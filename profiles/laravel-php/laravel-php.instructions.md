@@ -1,12 +1,12 @@
 ---
-applyTo: "<componente>/**/*.php"
+applyTo: "backend/**/*.php"
 ---
 
 # Perfil laravel-php — instrucciones de codificación
 
 Reglas de codificación para componentes Laravel 11 / PHP 8.2. Perfil del harness
-(ADR-023): se referencia desde el workspace, no se copia. `<componente>` es la carpeta
-del componente en el workspace (p. ej. `backend`).
+(ADR-023): se referencia desde el workspace, no se copia. El `applyTo` apunta a
+`backend/`, la carpeta del componente en el workspace.
 
 ## Patrones
 
