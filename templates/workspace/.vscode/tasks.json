@@ -23,7 +23,7 @@
     },
     {
       "label": "Harness: sincronizar adaptadores",
-      "detail": "sync-adapters.sh — regenera .github/agents, .claude, .gemini, .codex desde models.yaml",
+      "detail": "sync-adapters.sh — regenera ai-harness-architecture/.github/agents, .claude, .gemini, .codex desde models.yaml",
       "type": "shell",
       "command": "bash ai-harness-architecture/scripts/sync-adapters.sh",
       "options": { "cwd": "${workspaceFolder}" },
