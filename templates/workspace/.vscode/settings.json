@@ -11,13 +11,17 @@
 // Perfiles de tecnologia (ADR-023): las instructions por stack tambien se
 // REFERENCIAN desde el harness (profiles/<stack>/), no se copian a los
 // componentes. Ajusta las carpetas segun los perfiles que uses.
+//
+// La raiz del workspace NO lleva .github: todo apunta al harness.
+// ai-harness-architecture/.github/prompts aun no existe; aparecera cuando se
+// migren los prompts legacy. Se deja apuntado a proposito (VS Code ignora una
+// carpeta ausente), para no reintroducir un .github en la raiz.
 {
   "chat.agentFilesLocations": {
-    ".github/agents": true,
     "ai-harness-architecture/.github/agents": true
   },
   "chat.promptFilesLocations": {
-    ".github/prompts": true
+    "ai-harness-architecture/.github/prompts": true
   },
   "chat.instructionsFilesLocations": {
     "ai-harness-architecture/profiles/laravel-php": true,
