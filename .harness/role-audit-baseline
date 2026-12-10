@@ -1,0 +1,14 @@
+# .harness/role-audit-baseline
+# ---------------------------------------------------------------------------
+# Base de la auditoria del trailer `Rol: harness-maintainer` (R10).
+#
+# `scripts/validate_harness.py` audita solo los commits POSTERIORES a este SHA.
+# El motivo: los commits anteriores a la regla no llevan el trailer, y
+# corregirlos exigiria reescribir historia ya publicada (`git push --force`
+# esta denegado por politica). La base es la excepcion documentada, no un
+# atajo para que el check pase.
+#
+# Mover esta base hacia atras solo lo decide un humano, y solo si la historia
+# se reescribio de forma legitima (p. ej. un repositorio recien instanciado).
+# ---------------------------------------------------------------------------
+d7748c5d557ec07bbcfa81417990d47e9b547537

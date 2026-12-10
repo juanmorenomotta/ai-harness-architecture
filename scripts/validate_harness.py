@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -115,6 +116,30 @@ HARNESS_WRITE_PREFIXES = ("scripts/", ".harness/", ".agents/")
 LAW_PATHS_NEVER_WRITABLE = ("AGENTS.md", ".github/workflows/**")
 # Unicas rutas de global_deny que admiten una excepcion, y solo para el maintainer.
 MAINTAINER_EXCEPTION_PATTERNS = {".harness/**", ".agents/**"}
+
+# --- Auditoria de rol en el historial (R10) --------------------------------
+# El chat no es artefacto: el unico rastro de que `harness-maintainer` fue el rol
+# que actuo es el trailer del mensaje de commit. Un commit que toca la maquinaria
+# sin el trailer es inatribuible, y por tanto no auditable.
+ROLE_TRAILER = "Rol: harness-maintainer"
+MACHINERY_PREFIXES = (
+    "scripts/",
+    ".harness/",
+    ".agents/",
+    "profiles/",
+    "templates/",
+    ".github/",
+)
+MACHINERY_FILES = ("init.sh", "harness.config.json")
+# `.github/workflows/**` es SOLO humana (R4): exigirle el trailer de un rol de
+# agente seria invertir la regla. Se audita la maquinaria que un rol puede tocar.
+MACHINERY_EXCLUDED_PREFIXES = (".github/workflows/",)
+ROLE_TRAILER_PATTERN = re.compile(r"^" + re.escape(ROLE_TRAILER) + r"\s*$", re.MULTILINE)
+# Los commits anteriores a la regla no se pueden reescribir (push --force esta
+# denegado), asi que la auditoria arranca en una base explicita y auditable.
+ROLE_AUDIT_BASELINE = ".harness/role-audit-baseline"
+# Tope de commits a revisar cuando no hay base: evita recorrer siglos de historia.
+ROLE_AUDIT_MAX_COMMITS = 200
 
 EXPECTED_ROLES = [
     "sdd-init",
@@ -1000,6 +1025,92 @@ def check_no_secrets(report: Report) -> None:
             report.error(f"{candidate.relative_to(ROOT)}: posible credencial en claro (R9)")
 
 
+def _git(*args: str) -> str | None:
+    """Ejecuta git en la raíz del harness. None si git falta o el comando falla."""
+    try:
+        result = subprocess.run(
+            ["git", *args],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            check=False,
+        )
+    except (OSError, ValueError):  # git no instalado
+        return None
+    if result.returncode != 0:
+        return None
+    return result.stdout
+
+
+def _is_machinery(path: str) -> bool:
+    """¿La ruta pertenece a la maquinaria del harness (la que toca un rol)?"""
+    if path.startswith(MACHINERY_EXCLUDED_PREFIXES):
+        return False  # CI es solo humana: no se le exige trailer de agente
+    return path in MACHINERY_FILES or path.startswith(MACHINERY_PREFIXES)
+
+
+def check_commits_declare_role(report: Report) -> None:
+    """R10: quien toca la maquinaria del harness queda registrado en el commit.
+
+    El trailer `Rol: harness-maintainer` es el unico rastro de autoridad que
+    sobrevive a la conversacion: `git log` lo conserva, el chat no. Un commit que
+    toca la maquinaria sin trailer es inatribuible, y sin atribucion la regla
+    "solo el maintainer toca el harness" (ADR-007) es una intencion.
+
+    La auditoria arranca en ROLE_AUDIT_BASELINE porque los commits anteriores a
+    la regla no se pueden corregir sin reescribir historia publicada, que esta
+    denegado (`git push --force`). Mover la base hacia atras es una decision
+    humana explicita, nunca un atajo para que el check pase.
+    """
+    report.tick()
+    if _git("rev-parse", "--git-dir") is None:
+        report.warn("sin repositorio git: no se pudo auditar el trailer de rol")
+        return
+
+    baseline: str | None = None
+    baseline_file = ROOT / ROLE_AUDIT_BASELINE
+    if baseline_file.exists():
+        lines = [ln.strip() for ln in baseline_file.read_text(encoding="utf-8").splitlines()]
+        baseline = next((ln for ln in lines if ln and not ln.startswith("#")), None)
+
+    rev_range = f"-n{ROLE_AUDIT_MAX_COMMITS}"
+    if baseline:
+        rev_range = f"{baseline}..HEAD"
+        if _git("merge-base", "--is-ancestor", baseline, "HEAD") is None:
+            report.warn(
+                f"{ROLE_AUDIT_BASELINE}: '{baseline}' no es ancestro de HEAD; "
+                "se audita solo el historial reciente"
+            )
+            rev_range = f"-n{ROLE_AUDIT_MAX_COMMITS}"
+
+    log = _git("log", rev_range, "--no-merges", "--format=%x00%H%x00%B%x00", "--name-only")
+    if log is None:
+        report.warn(f"git log {rev_range} fallo: no se pudo auditar el trailer de rol")
+        return
+
+    # El separador NUL hace el parseo inequivoco: los mensajes contienen saltos
+    # de linea y lineas en blanco, asi que partir por ellos daria falsos negativos.
+    entries = log.split("\x00")[1:]
+    for index in range(0, len(entries) - 2, 3):
+        commit_hash = entries[index].strip()
+        message = entries[index + 1]
+        files = [ln.strip() for ln in entries[index + 2].splitlines() if ln.strip()]
+        if not commit_hash:
+            continue
+        touched = [f for f in files if _is_machinery(f)]
+        if not touched:
+            continue
+        report.tick()
+        if not ROLE_TRAILER_PATTERN.search(message):
+            sample = ", ".join(touched[:3]) + ("..." if len(touched) > 3 else "")
+            report.error(
+                f"commit {commit_hash[:7]} toca la maquinaria sin '{ROLE_TRAILER}': "
+                f"{sample}. Sin el trailer el cambio no es auditable (R10)"
+            )
+
+
 def validate(report: Report) -> None:
     """Ejecuta todas las comprobaciones de coherencia del harness."""
     check_base_artifacts(report)
@@ -1041,6 +1152,7 @@ def validate(report: Report) -> None:
     check_adapters_synced(report, roles_cfg, alias_block)
     check_harness_config(report)
     check_harness_version(report)
+    check_commits_declare_role(report)
     check_no_secrets(report)
 
 
