@@ -108,6 +108,14 @@
         }
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Git: cerrar PR mergeado",
+      "detail": "fetch + pull de main en el harness y lista las ramas locales ya mergeadas. NO borra nada: imprime el comando y lo ejecuta el humano",
+      "type": "shell",
+      "command": "Write-Output '== Cierre de PR: harness =='; git -C ai-harness-architecture fetch --prune; if ($LASTEXITCODE -ne 0) { Write-Output 'BLOQUEO: git fetch fallo'; exit 1 }; git -C ai-harness-architecture checkout main; if ($LASTEXITCODE -ne 0) { Write-Output 'BLOQUEO: no se pudo cambiar a main (arbol sucio?)'; exit 1 }; git -C ai-harness-architecture pull --ff-only; if ($LASTEXITCODE -ne 0) { Write-Output 'BLOQUEO: main no es fast-forward; hay divergencia, revisala'; exit 1 }; $mergeadas = git -C ai-harness-architecture branch --merged main | ForEach-Object { $_.Trim().TrimStart('*').Trim() } | Where-Object { $_ -and $_ -ne 'main' }; if (-not $mergeadas) { Write-Output 'Sin ramas locales mergeadas: nada que limpiar.' } else { Write-Output ''; Write-Output 'Ramas locales ya mergeadas en main:'; $mergeadas | ForEach-Object { Write-Output ('  ' + $_) }; Write-Output ''; Write-Output 'Borralas TU, desde ai-harness-architecture (un agente no debe borrar ramas):'; $mergeadas | ForEach-Object { Write-Output ('  git branch -d ' + $_) }; Write-Output ''; Write-Output 'Si alguna no se deja con -d, tiene commits sin mergear: revisala antes de forzar.' }",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
     }
   ],
   "inputs": [
