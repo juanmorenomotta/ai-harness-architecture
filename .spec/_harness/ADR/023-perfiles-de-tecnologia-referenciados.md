@@ -1,5 +1,12 @@
 # ADR-023 — Perfiles de tecnología referenciados, no copiados
 
+> **Nota de reemplazo (2026-12-10)**: el **modelo** de este ADR sigue vigente (los perfiles son
+> datos opt-in, se referencian y no se copian). Su **enlace de activación** queda reemplazado por
+> [ADR-024](./024-resolucion-de-rutas-por-componente.md): el editor descubre solo
+> `*.instructions.md` y evalúa `applyTo` como glob literal, así que un token `<componente>` no casa
+> con ningún archivo. La resolución pasa a un registro central y una salida generada.
+> No se reescribe el contenido histórico de este ADR.
+
 - **Fecha**: 2026-12-01
 - **Estado**: `aceptada` · **Implementación**: **HECHA** (tasks 001–005, pendiente de verificación humana)
 - **Decisor**: Juan Moreno (responsable del harness)
