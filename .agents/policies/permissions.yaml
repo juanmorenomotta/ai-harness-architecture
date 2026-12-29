@@ -143,6 +143,9 @@ roles:
       - ".github/prompts/**"
       # Salida de scripts/sync-adapters.sh: el generador escribe aqui por diseno.
       - ".github/agents/**"
+      # Salida de scripts/generate_component_instructions.py: el generador escribe
+      # aqui por diseno (ADR-024).
+      - ".github/instructions/**"
     # Escritura limitada por `writable_paths`; `protected_paths` es la lista que NUNCA toca.
     protected_paths:
       - "AGENTS.md"
