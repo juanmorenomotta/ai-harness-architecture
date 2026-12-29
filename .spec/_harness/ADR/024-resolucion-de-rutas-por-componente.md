@@ -1,8 +1,8 @@
 # ADR-024 — Resolución de rutas por componente: registro central y salida generada
 
 - **Fecha**: 2026-12-10
-- **Estado**: `propuesta` (pasa a `aceptada` al aprobarse G2)
-- **Decisor**: `sdd-tech-lead` + aprobación humana (gate G2)
+- **Estado**: `aceptada` 
+- **Aprobado por**: `Juan Moreno - 2026-12-29`
 - **Feature**: `perfiles-por-componente`
 - **Tareas afectadas**: 001, 002, 003, 004, 005, 006, 007
 - **Reemplaza a**: ADR-023 (solo en su enlace de activación; el modelo de perfiles sigue vigente)
