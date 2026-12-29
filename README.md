@@ -224,8 +224,12 @@ Antes de lanzar agentes, lee la guía que corresponde a tu trabajo:
 - **[docs/flujo-mantenimiento-harness.md](./docs/flujo-mantenimiento-harness.md)** —
   cambiar el propio harness: los dos modos (feature SDD del harness vs. mantenimiento
   directo con `harness-maintainer`), sus límites y la propagación a componentes.
+- **[docs/ejecucion-harness-maintainer-tarea-002.md](./docs/ejecucion-harness-maintainer-tarea-002.md)** —
+  caso real de ejecución del agente `harness-maintainer` sobre la tarea 002 de
+  `perfiles-por-componente` (registro `.harness/components.yaml`): precondiciones, prompt,
+  validaciones, commit, revisión humana, PR #11 y verificación posterior al merge.
 
-Ambas abren con la tabla «¿En qué estoy trabajando?» para que el ámbito (harness vs.
+Las dos guías abren con la tabla «¿En qué estoy trabajando?» para que el ámbito (harness vs.
 componente) nunca sea ambiguo.
 
 ---
