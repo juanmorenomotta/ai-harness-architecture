@@ -1,0 +1,12 @@
+# Registro de componentes del workspace (ADR-024). Fuente de verdad de las rutas.
+# Lo consume scripts/generate_component_instructions.py. Versionado: sí.
+version: "1.0.0"
+
+components:
+  - name: backend              # identificador único, kebab-case
+    path: backend              # carpeta relativa a la raíz del workspace
+    profile: laravel-php       # carpeta bajo profiles/
+
+  - name: frontend
+    path: frontend
+    profile: vue3-vite
